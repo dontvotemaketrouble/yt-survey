@@ -1,0 +1,20 @@
+name: shorts-test
+# 2-channel Shorts test: everything kept raw, pushed every 30 s to branch test-shorts. Manual start.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -q -U --pre "yt-dlp[default]" && yt-dlp --version
+      - name: Probe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: bash tests/shorts_probe.sh

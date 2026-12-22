@@ -19,7 +19,7 @@ Resume: a restart reads progress-p<N> and skips the finished channels.
 Stops cleanly after STOP_AFTER refused channels in a row (YouTube pushing back), at the deadline,
 or when the job is about to hit GitHub's 6 h limit; it always saves first.
 
-Row fields: v id, c channel, tab, ti title, d duration s, vc views (rounded as shown on YouTube),
+Row fields: v id, c channel, tab, pos (position in the tab, 0 = newest), ti title, d duration s, vc views (rounded as shown on YouTube),
 ts upload time (approximate, from "3 years ago"), ls live status.
 
 Usage: run.py IDS_FILE PART NPARTS THREADS MINUTES      env: GH_TOKEN, REPO
@@ -144,6 +144,7 @@ def list_tab(cid, tab, work):
     args = [YTDLP, "--flat-playlist", "--lazy-playlist", "-j", "--js-runtimes", "node", "--socket-timeout", "30",
             "--retries", "3", "--extractor-args", "youtubetab:approximate_date", f"https://www.youtube.com/channel/{cid}/{tab}"]
     if tab == "shorts": args.insert(1, "--write-pages")
+    pos = -1   # position in the tab (newest first): gives order even where there is no date
     p = subprocess.Popen(args, cwd=work, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, bufsize=1)
     def read_err():
         for l in p.stderr: err_lines.append(l)
@@ -152,7 +153,8 @@ def list_tab(cid, tab, work):
         try: e = json.loads(line)
         except Exception: continue
         if not e.get("id"): continue
-        r = {"v": e["id"], "c": cid, "tab": tab, "ti": e.get("title"), "d": e.get("duration"), "vc": e.get("view_count"),
+        pos += 1
+        r = {"v": e["id"], "c": cid, "tab": tab, "pos": pos, "ti": e.get("title"), "d": e.get("duration"), "vc": e.get("view_count"),
              "ts": e.get("timestamp"), "ls": e.get("live_status")}
         out.append(r)
         if tab != "shorts" and len(out) % 500 == 0:          # hand big tabs over in pieces so they are saved as they go
