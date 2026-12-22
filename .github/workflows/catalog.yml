@@ -1,0 +1,44 @@
+name: catalog
+# Full catalogue listing (Videos, Shorts, Live tabs) for every discovered channel.
+# Manual start only. Each part saves every 2 minutes: rows to release catalog-p<N>, progress to branch progress-p<N>.
+# A restart resumes from the saved progress.
+on:
+  workflow_dispatch:
+    inputs:
+      parts:
+        description: "Parts to run, JSON list of 0-9 (P1 = 0)"
+        default: "[0,1,2,3,4,5,6,7,8,9]"
+      threads:
+        description: "Channels read at once per runner"
+        default: "16"
+      minutes:
+        description: "Stop starting new channels after this many minutes (saves first; GitHub's cap is 6 h)"
+        default: "320"
+permissions:
+  contents: write
+concurrency:
+  group: catalog-${{ inputs.parts }}
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: catalog
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: yt-dlp (current)
+        run: pip install -q -U --pre "yt-dlp[default]" && yt-dlp --version
+      - name: Channel list
+        run: curl -sfL -o ids.txt "https://raw.githubusercontent.com/${{ github.repository }}/ids/ids.txt" && wc -l ids.txt
+      - name: List catalogues (saves every 2 min)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: python3 catalog/run.py ids.txt ${{ matrix.part }} 10 ${{ inputs.threads }} ${{ inputs.minutes }}
