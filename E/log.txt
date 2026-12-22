@@ -1,0 +1,36 @@
+[debug] Command-line config: ['-v', '--js-runtimes', 'node', '--skip-download', '--write-info-json', '-o', '/home/runner/work/yt-survey/yt-survey/out/E/%(id)s', 'https://www.youtube.com/shorts/pYN8SRBY1mo']
+[debug] Encodings: locale UTF-8, fs utf-8, pref UTF-8, out utf-8 (No ANSI), error utf-8 (No ANSI), screen utf-8 (No ANSI)
+[debug] yt-dlp version nightly@2026.12.22.232701 from yt-dlp/yt-dlp-nightly-builds [525b8ebc6] (pip)
+[debug] Python 3.14.4 (CPython x86_64 64bit) - Linux-7.0.0-1024-azure-x86_64-with-glibc2.43 (OpenSSL 3.5.5 27 Jan 2026, glibc 2.43)
+[debug] exe versions: none
+[debug] Optional libraries: Cryptodome-3.24.2, brotli-1.2.1, certifi-2026.11.20, mutagen-1.48.1, requests-2.32.5, sqlite3-3.46.1, urllib3-2.6.3, websockets-17.4, yt_dlp_ejs-0.9.0
+[debug] JS runtimes: node-24.24.0
+[debug] Proxy map: {}
+[debug] Request Handlers: urllib, requests, websockets
+[debug] Plugin directories: none
+[debug] Loaded 1747 extractors
+Deprecated Feature: Usage of a general output template that does not end with .%(ext)s is not supported because it will bypass important security checks and lead to inconsistent behavior. In future versions, .%(ext)s may be automatically suffixed to any such output template where it is missing
+[debug] [youtube] [pot] PO Token Providers: none
+[debug] [youtube] [pot] PO Token Cache Providers: memory
+[debug] [youtube] [pot] PO Token Cache Spec Providers: webpo
+[debug] [youtube] [jsc] JS Challenge Providers: bun (unavailable), deno (unavailable), node, quickjs (unavailable)
+[youtube] Extracting URL: https://www.youtube.com/shorts/pYN8SRBY1mo
+[youtube] pYN8SRBY1mo: Downloading webpage
+[youtube] pYN8SRBY1mo: Downloading tv samsung client config
+[debug] [youtube] tv_samsung: Forcing "tcl" variant for player e03ac44d
+        original url = /s/player/e03ac44d/player_es6_tcl.vflset/en_US/base.js
+[youtube] pYN8SRBY1mo: Downloading player e03ac44d-tcl
+[youtube] pYN8SRBY1mo: Downloading tv samsung player API JSON
+[debug] [youtube] pYN8SRBY1mo: tv_samsung player response playability status: LOGIN_REQUIRED
+[youtube] pYN8SRBY1mo: Downloading visionos player API JSON
+[debug] [youtube] pYN8SRBY1mo: visionos player response playability status: LOGIN_REQUIRED
+WARNING: [youtube] No title found in player responses; falling back to title from initial data. Other metadata may also be missing
+ERROR: [youtube] pYN8SRBY1mo: Sign in to confirm you’re not a bot. This helps protect our community. Use --cookies-from-browser or --cookies for the authentication. See  https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp  for how to manually pass cookies. Also see  https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies  for tips on effectively exporting YouTube cookies
+  File "/home/runner/.local/lib/python3.14/site-packages/yt_dlp/extractor/common.py", line 767, in extract
+    ie_result = self._real_extract(url)
+  File "/home/runner/.local/lib/python3.14/site-packages/yt_dlp/extractor/youtube/_video.py", line 4244, in _real_extract
+    self.raise_no_formats(reason, expected=True)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/yt_dlp/extractor/common.py", line 1274, in raise_no_formats
+    raise ExtractorError(msg, expected=expected, video_id=video_id)
+
