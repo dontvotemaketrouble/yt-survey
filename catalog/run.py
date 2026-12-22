@@ -36,11 +36,12 @@ TABS = ["videos", "shorts", "streams"]
 REFUSED = re.compile(r"Sign in to confirm|not a bot|HTTP Error 429|HTTP Error 403|Too Many Requests", re.I)
 NO_TAB = re.compile(r"does not have a (videos|shorts|streams|live) tab", re.I)
 INIT = re.compile(r"var ytInitialData = (\{.*?\});</script>", re.S)
-MULT = {"K": 1e3, "M": 1e6, "B": 1e9}
+MULT = {"K": 1e3, "M": 1e6, "B": 1e9, "thousand": 1e3, "million": 1e6, "billion": 1e9}
 
 # ---------- Shorts view counts from raw pages ----------
 def short_views(text):
-    m = re.search(r"([\d][\d.,]*)\s*([KMB])?\s+views?", text or "")
+    if text and re.search(r"\bno views\b", text, re.I): return 0
+    m = re.search(r"([\d][\d.,]*)\s*(thousand|million|billion|K|M|B)?\s+views?", text or "")
     if not m: return None
     return int(round(float(m.group(1).replace(",", "")) * MULT.get(m.group(2) or "", 1)))
 
