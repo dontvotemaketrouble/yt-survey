@@ -1,0 +1,352 @@
+{
+ "log": {
+  "library_version": "18.3.0",
+  "steps": [
+   {
+    "step": "create",
+    "ok": true,
+    "player_id": "e03ac44d"
+   }
+  ]
+ },
+ "videos": [
+  {
+   "id": "eknuyxGI1M4",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-12-20T12:30:37-08:00",
+    "length_s": "22"
+   },
+   "n_before": "ewBRgMTouj2noZK3",
+   "n_after": "yjliIiprZtOzc5",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "1597715",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.05,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 1597715,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "UntolNCl5Vw",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-12-18T06:30:00-08:00",
+    "length_s": "21"
+   },
+   "n_before": "610u0TOlXSQa1qAa",
+   "n_after": "DZbUw82pJWrm-E",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "1591012",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.04,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 1591012,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "S26VfoGicTI",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-11-29T06:38:25-08:00",
+    "length_s": "25"
+   },
+   "n_before": "AxqEKTSrXLqvgCpE",
+   "n_after": "SN0ehZS0r6GHAx",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "1851125",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.04,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 1851125,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "XMVLsxxaVG4",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-10-17T01:07:24-07:00",
+    "length_s": "61"
+   },
+   "n_before": "Me7f-d6BflLSjmWL",
+   "n_after": "Bnxxyde7HSJ2V7",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "3417961",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 3417961,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "HgLzgDxWOpc",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-08-30T01:00:30-07:00",
+    "length_s": "76"
+   },
+   "n_before": "J4CpvbS9cbvYJhZi",
+   "n_after": "iqA35hZ7cN78FZ",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "5631467",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.04,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 5631467,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "pYN8SRBY1mo",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-11-29T04:38:05-08:00",
+    "length_s": "16"
+   },
+   "n_before": "GU0ZsCf2_xVzkmR0",
+   "n_after": "PMsbheZB9SKL3j",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "360812",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.04,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 360812,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "-EABGKC240Y",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-11-26T22:41:52-08:00",
+    "length_s": "16"
+   },
+   "n_before": "_WCEbEBaCVjjUCDg",
+   "n_after": "nyeOk99fU6ivtH",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "347114",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.03,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 347114,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "9-ySb-IXsSw",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-11-16T13:39:08-08:00",
+    "length_s": "38"
+   },
+   "n_before": "biHkg-UjgGK_QSUy",
+   "n_after": "pEvK29PSZmebUs",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "535538",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.03,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 535538,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "xODcz9Jo6D4",
+   "playability": "OK",
+   "meta": {
+    "upload": "2026-11-02T02:00:09-08:00",
+    "length_s": "68"
+   },
+   "n_before": "7bvU-pISnRu89ZuE",
+   "n_after": "DY5VQATAHtzkED",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": "696464",
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.04,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 1,
+    "all_ok": false,
+    "first_problem": "HTTP Error 403: Forbidden",
+    "bytes": 0,
+    "expected": 696464,
+    "secs": 0.01,
+    "MB_per_s": 0.0,
+    "statuses": [
+     403
+    ],
+    "ffprobe": null
+   }
+  },
+  {
+   "id": "iRPLNg7JRVg",
+   "playability": "OK",
+   "meta": {
+    "upload": "2024-02-16T04:11:19-08:00",
+    "length_s": "55"
+   },
+   "n_before": "R2o_TyAZwLkZKI8p",
+   "n_after": "RmL8oSWxAc89ux",
+   "n_changed": true,
+   "decipher_err": null,
+   "contentLength": null,
+   "whole": {
+    "status": 403,
+    "bytes": 0,
+    "secs": 0.03,
+    "MB_per_s": 0.0,
+    "err": "HTTP Error 403: Forbidden",
+    "ffprobe": null
+   },
+   "ranged": {
+    "pieces": 0,
+    "all_ok": false,
+    "first_problem": "no file size in the page; ranges not tried",
+    "bytes": 0,
+    "expected": 0,
+    "secs": 0.0,
+    "MB_per_s": 0.0,
+    "statuses": [],
+    "ffprobe": null
+   }
+  }
+ ]
+}
