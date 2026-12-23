@@ -1,0 +1,14 @@
+name: grey-zone
+# TubeCensus validation: channel pages of niche-named handles missed by discovery (+ found sample). Saves every 60 s to branch grey-results.
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: validation }
+      - name: Read channel pages (saves as it goes)
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}" }
+        run: python3 validation/grey_read.py
