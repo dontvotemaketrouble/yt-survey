@@ -1,6 +1,8 @@
 name: shorts-watchdog
-# Every 20 min: any unfinished part of the "shorts" run with no run queued or going gets restarted.
-# Does nothing unless catalog/watchdog_on exists (that file is the on switch; delete it to stop everything relaunching).
+# Every 20 min: any unfinished part of the "shorts" run whose own job is not queued or running gets restarted.
+# Checks each part's job (matrix name "part (k)") inside every active shorts run, not whole runs, so a part whose
+# self-relaunch failed is caught even while the big launch still has other jobs going.
+# Does nothing unless catalog/watchdog_on exists (delete that file to stop everything relaunching).
 on:
   schedule: [ { cron: "*/20 * * * *" } ]
   workflow_dispatch:
@@ -17,12 +19,17 @@ jobs:
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}", REPO: "${{ github.repository }}" }
         run: |
           N=$(python3 -c "import json; print(json.load(open('catalog/watchdog_on'))['nparts'])")
-          active=$(gh run list -R $REPO -w shorts.yml -L 100 --json status,displayTitle --jq '.[]|select(.status!="completed")|.displayTitle')
-          echo "active runs:"; echo "$active"
+          : > active.txt
+          for st in queued in_progress waiting pending requested; do
+            for id in $(gh api "repos/$REPO/actions/workflows/shorts.yml/runs?status=$st&per_page=100" --jq '.workflow_runs[]|select(.display_title|startswith("shorts parts"))|.id'); do
+              gh api "repos/$REPO/actions/runs/$id/jobs?per_page=100" --jq '.jobs[]|select(.status!="completed")|.name' >> active.txt
+            done
+          done
+          echo "parts with a live job:"; sort -u active.txt
           for i in $(seq 0 $((N-1))); do
-            st=$(curl -sf "https://raw.githubusercontent.com/$REPO/shorts-progress-p$((i+1))/progress.json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('state',''))" || echo none)
-            if [ "$st" = "finished" ]; then continue; fi
-            if echo "$active" | grep -qE "shorts parts \[([0-9]+,)*$i(,[0-9]+)*\]"; then continue; fi
-            echo "part $i ($st): restarting"
+            st=$(curl -sf "https://raw.githubusercontent.com/$REPO/shorts-progress-p$((i+1))/progress.json?x=$RANDOM" | python3 -c "import sys,json; print(json.load(sys.stdin).get('state',''))" || echo none)
+            if [ "$st" = "finished" ]; then echo "part $i finished"; continue; fi
+            if grep -qx "part ($i)" active.txt; then continue; fi
+            echo "part $i ($st): no live job, restarting"
             gh workflow run shorts.yml -R $REPO -f parts="[$i]" -f nparts=$N -f prefix=shorts
           done
