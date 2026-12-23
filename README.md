@@ -1,11 +1,10 @@
 # yt-survey
 
-Public YouTube channel and video statistics, gathered by automated jobs for a research survey. No personal data.
+Public listing data for a research survey of YouTube Shorts (SYMBIOZE). Page-level reads only: no downloads, no login, no cookies.
 
-### Catalogue run (`catalog/run.py`, workflow `catalog`)
-- Lists every video of every discovered channel from the channel's own Videos, Shorts and Live tabs (yt-dlp flat-playlist: page-level requests, no video downloads).
-- 10 parts; a channel belongs to part k when crc32(channel id) mod 10 = k. Channel list: branch `ids`, file `ids.txt`.
-- Saves every 2 minutes: rows to release `catalog-p<N>` as gzipped JSONL chunks; progress to branch `progress-p<N>` (`progress.json`, `done.txt.gz`). A restart resumes. Rows are stored before a channel counts as done, so a crash can repeat a channel (duplicates removed at merge by video id) but never lose one.
-- Row fields: `v` video id, `c` channel id, `tab`, `pos` (position in the tab, 0 = newest), `ti` title, `d` duration (s), `vc` views (rounded as YouTube shows them; Shorts counts read from the Shorts tab page), `ts` upload time (approximate, from "3 years ago"), `ls` live status.
-- Stops cleanly after 25 refused channels in a row, at its time budget, or before GitHub's 6 h job limit; always saves first.
-- Manual start only (Actions → catalog → Run workflow).
+## Running now: every Short of every channel with 1k+ subscribers
+- `catalog/shorts.py`: per channel, the Shorts tab (which videos are Shorts, order, title, thumbnail, tab views) + the uploads playlist until every Short is found (approx date, duration, views). Falls back to the Android app layout when the web serves the date-less Shorts grid.
+- `.github/workflows/shorts.yml`: 18 parts; each relaunches itself until done. `shorts-watchdog.yml`: restarts stopped parts every 20 min. Both act only while `catalog/watchdog_on` exists.
+- Output: releases `shorts-p<N>-<k>` (gzipped JSONL), progress on branches `shorts-progress-p<N>`. Channel list on branch `ids`.
+
+Row fields (k "s"): v id, c channel, ps Shorts-tab position, pu uploads position, ti title, d duration s, ts approx upload time, vc views (playlist), vt views (tab), th thumbnail, at scrape time; src/dt for Android-layout rows. Channel rows (k "c"): ns, nm, nu, early, st, android, at, sec.
