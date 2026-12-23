@@ -1,0 +1,282 @@
+[
+ {
+  "ch": "UCoOKJ1l4dnZJdXXMm90FjRw",
+  "client": "WEB",
+  "bytes": 513030,
+  "ids": 100,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [
+   "shortsLockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCoOKJ1l4dnZJdXXMm90FjRw",
+  "client": "MWEB",
+  "bytes": 75780,
+  "ids": 20,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [
+   "shortsLockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCoOKJ1l4dnZJdXXMm90FjRw",
+  "client": "ANDROID",
+  "bytes": 2902664,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCoOKJ1l4dnZJdXXMm90FjRw",
+  "client": "IOS",
+  "bytes": 2796812,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCoOKJ1l4dnZJdXXMm90FjRw",
+  "client": "TVHTML5",
+  "bytes": 94776,
+  "ids": 15,
+  "ago_texts": 15,
+  "next_tokens": 2,
+  "kinds": [
+   "tileRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCoOKJ1l4dnZJdXXMm90FjRw",
+  "client": "WEB_EMBEDDED_PLAYER",
+  "bytes": 0,
+  "ids": 0,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [],
+  "err": "<HTTPError 400: 'Bad Request'>"
+ },
+ {
+  "ch": "UCE4w8Xle0IPZHyUYDX5Jq2w",
+  "client": "WEB",
+  "bytes": 517698,
+  "ids": 100,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [
+   "shortsLockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCE4w8Xle0IPZHyUYDX5Jq2w",
+  "client": "MWEB",
+  "bytes": 76675,
+  "ids": 20,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [
+   "shortsLockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCE4w8Xle0IPZHyUYDX5Jq2w",
+  "client": "ANDROID",
+  "bytes": 2904217,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCE4w8Xle0IPZHyUYDX5Jq2w",
+  "client": "IOS",
+  "bytes": 2798732,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCE4w8Xle0IPZHyUYDX5Jq2w",
+  "client": "TVHTML5",
+  "bytes": 93966,
+  "ids": 15,
+  "ago_texts": 15,
+  "next_tokens": 2,
+  "kinds": [
+   "tileRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UCE4w8Xle0IPZHyUYDX5Jq2w",
+  "client": "WEB_EMBEDDED_PLAYER",
+  "bytes": 0,
+  "ids": 0,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [],
+  "err": "<HTTPError 400: 'Bad Request'>"
+ },
+ {
+  "ch": "UC62dBcmmSFIbnQqz6GEYkTQ",
+  "client": "WEB",
+  "bytes": 325499,
+  "ids": 61,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [
+   "shortsLockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC62dBcmmSFIbnQqz6GEYkTQ",
+  "client": "MWEB",
+  "bytes": 77736,
+  "ids": 20,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [
+   "shortsLockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC62dBcmmSFIbnQqz6GEYkTQ",
+  "client": "ANDROID",
+  "bytes": 2905619,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC62dBcmmSFIbnQqz6GEYkTQ",
+  "client": "IOS",
+  "bytes": 2800101,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC62dBcmmSFIbnQqz6GEYkTQ",
+  "client": "TVHTML5",
+  "bytes": 96550,
+  "ids": 15,
+  "ago_texts": 15,
+  "next_tokens": 2,
+  "kinds": [
+   "tileRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC62dBcmmSFIbnQqz6GEYkTQ",
+  "client": "WEB_EMBEDDED_PLAYER",
+  "bytes": 0,
+  "ids": 0,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [],
+  "err": "<HTTPError 400: 'Bad Request'>"
+ },
+ {
+  "ch": "UC6lpgmsTNlEbC6b4Cc7PFGg",
+  "client": "WEB",
+  "bytes": 1207849,
+  "ids": 100,
+  "ago_texts": 200,
+  "next_tokens": 2,
+  "kinds": [
+   "lockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC6lpgmsTNlEbC6b4Cc7PFGg",
+  "client": "MWEB",
+  "bytes": 119981,
+  "ids": 20,
+  "ago_texts": 60,
+  "next_tokens": 2,
+  "kinds": [
+   "lockupViewModel"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC6lpgmsTNlEbC6b4Cc7PFGg",
+  "client": "ANDROID",
+  "bytes": 2895848,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC6lpgmsTNlEbC6b4Cc7PFGg",
+  "client": "IOS",
+  "bytes": 2792565,
+  "ids": 20,
+  "ago_texts": 20,
+  "next_tokens": 2,
+  "kinds": [
+   "playlistVideoRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC6lpgmsTNlEbC6b4Cc7PFGg",
+  "client": "TVHTML5",
+  "bytes": 57019,
+  "ids": 15,
+  "ago_texts": 15,
+  "next_tokens": 2,
+  "kinds": [
+   "tileRenderer"
+  ],
+  "err": null
+ },
+ {
+  "ch": "UC6lpgmsTNlEbC6b4Cc7PFGg",
+  "client": "WEB_EMBEDDED_PLAYER",
+  "bytes": 0,
+  "ids": 0,
+  "ago_texts": 0,
+  "next_tokens": 0,
+  "kinds": [],
+  "err": "<HTTPError 400: 'Bad Request'>"
+ }
+]
