@@ -1,0 +1,1 @@
+{"nparts": 18, "note": "On switch for the shorts run: while this file exists, unfinished parts relaunch themselves and the watchdog restarts stopped ones. Delete it to stop relaunching."}
