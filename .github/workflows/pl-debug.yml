@@ -16,7 +16,7 @@ jobs:
           mkdir -p out
           nohup bash -c 'while true; do sleep 30; d=$(mktemp -d); cp -r out/. $d/; (cd $d && git init -q -b test-pl-debug && git add -A && git -c user.name=t -c user.email=t@users.noreply.github.com commit -qm "uploads $(date -u +%T)" && git push -qf https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git test-pl-debug) >/dev/null 2>&1; rm -rf $d; done' >/dev/null 2>&1 &
       - name: Probe
-        run: bash tests/pl_debug.sh
+        run: python3 tests/pl_clients.py
       - name: Final push
         env: { GH_TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
         run: |
