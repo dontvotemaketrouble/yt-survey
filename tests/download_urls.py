@@ -18,7 +18,7 @@ def probe(p):
     except Exception: return {"playable": False, "err": q.stderr[:200]}
 res = {"log": data["log"], "videos": []}
 for r in data["rows"]:
-    rec = {k: r.get(k) for k in ("id", "playability", "meta", "n_before", "n_after", "n_changed", "decipher_err", "contentLength")}
+    rec = {k: r.get(k) for k in ("id", "playability", "meta", "n_before", "n_after", "n_changed", "decipher_err", "contentLength", "pot_len", "pot_err")}
     u = r.get("deciphered")
     if u:
         st, b, s, e = get(u); p = f"{OUT}/files/{r['id']}.whole.mp4"; open(p, "wb").write(b)

@@ -1,0 +1,44 @@
+name: shorts-dl-pot-test
+# Same 10 Shorts: n solved by YouTube.js AND a PO token (bgutil, bound to the video id) added. No yt-dlp, no cookies. Manual start.
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  dl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tests
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tools
+        run: |
+          npm install --silent youtubei.js@latest
+          docker run -d --name bgutil -p 4416:4416 brainicism/bgutil-ytdlp-pot-provider
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:4416/ping && break; sleep 2; done; echo
+          which ffprobe || (sudo apt-get -qq update && sudo apt-get -qq install -y ffmpeg >/dev/null)
+      - name: Push results every 30 s to test-shorts-dl-pot
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          mkdir -p out && curl -s https://api.ipify.org > out/runner_ip.txt
+          nohup bash -c 'while true; do sleep 30; d=$(mktemp -d); cp -r out/. $d/; (cd $d && git init -q -b test-shorts-dl-pot && git add -A && git -c user.name=t -c user.email=t@users.noreply.github.com commit -qm "n test $(date -u +%T)" && git push -qf https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git test-shorts-dl-pot) >/dev/null 2>&1; rm -rf $d; done' >/dev/null 2>&1 &
+      - name: 1 - page links
+        run: python3 tests/collect_urls.py out/urls.json
+      - name: 2 - solve n with YouTube.js
+        run: node tests/ndecipher.mjs out/urls.json out/deciphered.json
+      - name: 2b - add PO token (bgutil, bound to the video id)
+        run: python3 tests/add_pot.py out/deciphered.json out/with_pot.json
+      - name: 3 - download whole + 1 MB ranges
+        run: python3 tests/download_urls.py out/with_pot.json out
+      - name: Final push
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          d=$(mktemp -d); cp -r out/. $d/; cd $d && git init -q -b test-shorts-dl-pot && git add -A && git -c user.name=t -c user.email=t@users.noreply.github.com commit -qm "n test final" && git push -qf https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git test-shorts-dl-pot
