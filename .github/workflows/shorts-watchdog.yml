@@ -7,6 +7,8 @@ on:
   schedule: [ { cron: "*/20 * * * *" } ]
   workflow_dispatch:
 permissions: { contents: read, actions: write }
+# Only one watchdog waits at a time: it needs a runner slot too, and all slots may be busy with parts.
+concurrency: { group: shorts-watchdog, cancel-in-progress: false }
 jobs:
   check:
     runs-on: ubuntu-latest
