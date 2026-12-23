@@ -1,0 +1,513 @@
+[
+ {
+  "runner_ip": "130.131.255.219"
+ },
+ {
+  "id": "eknuyxGI1M4",
+  "page": {
+   "status": 200,
+   "bytes": 2269893,
+   "secs": 1.39,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Jermaine Wattimena on frustration during a match #darts #shorts",
+   "views": null,
+   "length_s": "22",
+   "publish": "2026-12-20T12:30:37-08:00",
+   "upload": "2026-12-20T12:30:37-08:00",
+   "category": "People & Blogs"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 34,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "1597715",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.05,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 1597715,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "UntolNCl5Vw",
+  "page": {
+   "status": 200,
+   "bytes": 2264394,
+   "secs": 1.06,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Practice Sessions | Ally Pally",
+   "views": null,
+   "length_s": "21",
+   "publish": "2026-12-18T06:30:00-08:00",
+   "upload": "2026-12-18T06:30:00-08:00",
+   "category": "Sports"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 27,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "1591012",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.05,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 1591012,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "S26VfoGicTI",
+  "page": {
+   "status": 200,
+   "bytes": 1958017,
+   "secs": 1.19,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Martin Schindler on nerves on stage #darts #shorts",
+   "views": null,
+   "length_s": "25",
+   "publish": "2026-11-29T06:38:25-08:00",
+   "upload": "2026-11-29T06:38:25-08:00",
+   "category": "Sports"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 34,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "1851125",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.06,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 1851125,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "XMVLsxxaVG4",
+  "page": {
+   "status": 200,
+   "bytes": 1282355,
+   "secs": 1.24,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Who Would You Take On A Car Trip? \ud83d\ude97\ud83c\udfaf | Get To Know Us",
+   "views": null,
+   "length_s": "61",
+   "publish": "2026-10-17T01:07:24-07:00",
+   "upload": "2026-10-17T01:07:24-07:00",
+   "category": "Sports"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 110,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "3417961",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.06,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 3417961,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "HgLzgDxWOpc",
+  "page": {
+   "status": 200,
+   "bytes": 1277901,
+   "secs": 1.78,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Dizzy Darts Challenge | Rock VS Manby",
+   "views": null,
+   "length_s": "76",
+   "publish": "2026-08-30T01:00:30-07:00",
+   "upload": "2026-08-30T01:00:30-07:00",
+   "category": "Sports"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 112,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "5631467",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 5631467,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "pYN8SRBY1mo",
+  "page": {
+   "status": 200,
+   "bytes": 1186739,
+   "secs": 1.34,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "2 Dads + 2 Sons, Only 3 Fish. How? \ud83c\udfa3 #shorts",
+   "views": null,
+   "length_s": "16",
+   "publish": "2026-11-29T04:38:05-08:00",
+   "upload": "2026-11-29T04:38:05-08:00",
+   "category": "Education"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 27,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "360812",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.09,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 360812,
+   "secs": 0.05,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "-EABGKC240Y",
+  "page": {
+   "status": 200,
+   "bytes": 1177935,
+   "secs": 1.17,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Dad Is 4\u00d7 My Age: How Old Am I? \ud83e\udde0 #shorts",
+   "views": null,
+   "length_s": "16",
+   "publish": "2026-11-26T22:41:52-08:00",
+   "upload": "2026-11-26T22:41:52-08:00",
+   "category": "Education"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 27,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "347114",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.08,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 347114,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "9-ySb-IXsSw",
+  "page": {
+   "status": 200,
+   "bytes": 1942008,
+   "secs": 1.51,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Radians Explained in 40 Seconds | Unit Circle Series #5",
+   "views": null,
+   "length_s": "38",
+   "publish": "2026-11-16T13:39:08-08:00",
+   "upload": "2026-11-16T13:39:08-08:00",
+   "category": "Education"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 30,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "535538",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.09,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 535538,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "xODcz9Jo6D4",
+  "page": {
+   "status": 200,
+   "bytes": 1226143,
+   "secs": 1.54,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Why the Inequality Sign Flips (Most Students Get This Wrong)",
+   "views": null,
+   "length_s": "68",
+   "publish": "2026-11-02T02:00:09-08:00",
+   "upload": "2026-11-02T02:00:09-08:00",
+   "category": "Education"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 30,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": "696464",
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.07,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 1,
+   "all_ok": false,
+   "first_problem": "HTTP Error 403: Forbidden",
+   "bytes": 0,
+   "expected": 696464,
+   "secs": 0.04,
+   "MB_per_s": 0.0,
+   "statuses": [
+    403
+   ],
+   "ffprobe": null
+  }
+ },
+ {
+  "id": "iRPLNg7JRVg",
+  "page": {
+   "status": 200,
+   "bytes": 1919812,
+   "secs": 1.0,
+   "err": null
+  },
+  "player_data_found": true,
+  "playability": "OK",
+  "meta": {
+   "title": "Euler Line Explained (Circumcenter, Orthocenter, Centroid) | Math Short | #shorts",
+   "views": null,
+   "length_s": "55",
+   "publish": "2024-02-16T04:11:19-08:00",
+   "upload": "2024-02-16T04:11:19-08:00",
+   "category": "People & Blogs"
+  },
+  "formats_listed": [
+   18
+  ],
+  "adaptive_listed": 26,
+  "sabr_url_present": true,
+  "f18": {
+   "has_direct_url": true,
+   "has_signatureCipher": false,
+   "contentLength": null,
+   "has_n_param": true
+  },
+  "whole": {
+   "status": 403,
+   "bytes": 0,
+   "secs": 0.09,
+   "MB_per_s": 0.0,
+   "err": "HTTP Error 403: Forbidden",
+   "ffprobe": null
+  },
+  "ranged": {
+   "pieces": 0,
+   "all_ok": true,
+   "first_problem": null,
+   "bytes": 0,
+   "expected": 0,
+   "secs": 0.0,
+   "MB_per_s": 0.0,
+   "statuses": [],
+   "ffprobe": null
+  }
+ }
+]
