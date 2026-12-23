@@ -173,6 +173,64 @@ def run_listing(args, work, on_entry):
     te.join(timeout=5)
     return "".join(err_lines), early
 
+
+# ---------- fallback: the uploads playlist as the Android app sees it ----------
+# For Shorts-heavy channels YouTube's web page shows the uploads playlist as a Shorts grid:
+# no dates, no durations, and no next page after 100 (a known YouTube limit, noted in yt-dlp's own tests).
+# The Android app gets the normal list: exact duration, "5.4K views • 12 hours ago", 20 per page, with a next page.
+ANDROID = {"clientName": "ANDROID", "clientVersion": "20.10.38", "androidSdkVersion": 30, "hl": "en", "gl": "US"}
+AGO = re.compile(r"(\d+)\s+(second|minute|hour|day|week|month|year)s?\s+ago", re.I)
+SEC = {"second": 1, "minute": 60, "hour": 3600, "day": 86400, "week": 7 * 86400, "month": 30 * 86400, "year": 365 * 86400}
+
+def _find(o, k, out):
+    if isinstance(o, dict):
+        if k in o: out.append(o[k])
+        for v in o.values(): _find(v, k, out)
+    elif isinstance(o, list):
+        for v in o: _find(v, k, out)
+    return out
+
+def _txt(x):
+    if not x: return ""
+    if "simpleText" in x: return x["simpleText"]
+    return "".join(r.get("text", "") for r in x.get("runs", []))
+
+def _browse(body):
+    body = dict(body, context={"client": ANDROID})
+    last = None
+    for attempt in range(4):
+        req = urllib.request.Request("https://www.youtube.com/youtubei/v1/browse?prettyPrint=false", data=json.dumps(body).encode(),
+              headers={"Content-Type": "application/json", "User-Agent": "com.google.android.youtube/20.10.38 (Linux; U; Android 11) gzip"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r: return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            last = f"HTTP Error {e.code}"
+            if e.code in (403, 429): raise RuntimeError("refused " + last)
+        except Exception as e: last = repr(e)[:100]
+        time.sleep(3 * (attempt + 1))
+    raise RuntimeError("android browse failed: " + str(last))
+
+def android_playlist(cid, on_entry):
+    """Walk the uploads playlist with the Android layout. on_entry(dict) returns False to stop. Returns stopped_early."""
+    j = _browse({"browseId": "VLUU" + cid[2:]}); pages = 0
+    while True:
+        pages += 1
+        for pv in _find(j, "playlistVideoRenderer", []):
+            vid = pv.get("videoId")
+            if not vid: continue
+            info = _txt(pv.get("videoInfo")); m = AGO.search(info); now = int(time.time())
+            vm = re.search(r"([\d][\d.,]*)\s*(K|M|B)?\s+views?", info); vc = None
+            if re.search(r"\bno views\b", info, re.I): vc = 0
+            elif vm: vc = int(round(float(vm.group(1).replace(",", "")) * MULT.get(vm.group(2) or "", 1)))
+            e = {"id": vid, "title": _txt(pv.get("title")), "duration": int(pv["lengthSeconds"]) if str(pv.get("lengthSeconds", "")).isdigit() else None,
+                 "timestamp": now - int(m.group(1)) * SEC[m.group(2).lower()] if m else None, "view_count": vc, "date_text": m.group(0) if m else None}
+            if on_entry(e) is False: return True
+            if time.time() > hard_stop: raise TimeoutError("hard stop")
+        toks = [c.get("continuation") for c in _find(j, "nextContinuationData", [])] + [c.get("token") for c in _find(j, "continuationCommand", [])]
+        toks = [t for t in toks if t]
+        if not toks or pages > 20000: return False
+        j = _browse({"continuation": toks[0]})
+
 BASE = [YTDLP, "--flat-playlist", "--lazy-playlist", "-j", "--js-runtimes", "node", "--socket-timeout", "30",
         "--retries", "5", "--extractor-retries", "3", "--extractor-args", "youtubetab:approximate_date"]
 
@@ -199,7 +257,7 @@ def channel(cid):
         shorts = uniq
         status = "gone" if GONE.search(bad) and not shorts else ("no_shorts" if not shorts else "ok")
         # 2. Uploads playlist, until every Short is found
-        found, n_up, early = {}, 0, False
+        found, n_up, early, fell_back = {}, 0, False, False
         if shorts:
             want = {s["v"] for s in shorts}
             def on_upload(e):
@@ -214,14 +272,30 @@ def channel(cid):
             if bad2:
                 if REFUSED.search(bad2): return "refused", []
                 return "error:playlist " + bad2.strip().splitlines()[-1][:150], []
+            undated = sum(1 for f in found.values() if f["ts"] is None)
+            if (not early and len(found) < len(want)) or undated:              # Shorts grid (no dates / cut at 100): Android layout
+                found2, n2 = {}, 0
+                def on_android(e):
+                    nonlocal n2
+                    pos = n2; n2 += 1
+                    if e["id"] in want and e["id"] not in found2:
+                        found2[e["id"]] = {"pu": pos, "d": e["duration"], "ts": e["timestamp"], "vc": e["view_count"], "ti": e["title"],
+                                           "at": int(time.time()), "dt": e["date_text"], "src": "android"}
+                        if len(found2) == len(want): return False
+                try: early2 = android_playlist(cid, on_android)
+                except RuntimeError as ex:
+                    if "refused" in str(ex): return "refused", []
+                    return "error:android " + str(ex)[:150], []
+                if len(found2) >= len(found):
+                    found, early, n_up, fell_back = found2, early2, n2, True
             if len(found) < len(want) and not early: status = "ok_partial"     # some Shorts not in the playlist
         rows = []
         for i, s in enumerate(shorts):
             f = found.get(s["v"], {})
             rows.append({"k": "s", "v": s["v"], "c": cid, "ps": i, "pu": f.get("pu"), "ti": s["ti"] or f.get("ti"),
                          "d": f.get("d"), "ts": f.get("ts"), "vc": f.get("vc"), "vt": tabviews.get(s["v"]),
-                         "th": s["th"], "at": f.get("at") or tab_at})
-        rows.append({"k": "c", "c": cid, "ns": len(shorts), "nm": len(found), "nu": n_up, "early": early, "st": status,
+                         "th": s["th"], "at": f.get("at") or tab_at, **({"src": "android", "dt": f.get("dt")} if f.get("src") else {})})
+        rows.append({"k": "c", "c": cid, "ns": len(shorts), "nm": len(found), "nu": n_up, "early": early, "st": status, "android": fell_back,
                      "at": tab_at, "sec": round(time.time() - t0, 1)})
         return "ok", rows
     finally:
