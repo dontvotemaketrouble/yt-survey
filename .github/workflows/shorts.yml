@@ -1,0 +1,54 @@
+name: shorts
+# Every Short of every 1k+ subscriber channel: Shorts tab + uploads playlist (early stop). Page-level only, no cookies.
+# Each part saves every SAVE_SEC: rows to releases <prefix>-p<N>-<k>, progress to branch <prefix>-progress-p<N>.
+# A restart resumes. For prefix "shorts", an unfinished part relaunches itself at the end of each run,
+# and the watchdog (shorts-watchdog.yml) restarts any part that has stopped, but only while catalog/watchdog_on exists.
+run-name: "${{ inputs.prefix }} parts ${{ inputs.parts }}"
+on:
+  workflow_dispatch:
+    inputs:
+      parts: { description: "Parts, JSON list (P1 = 0)", default: "[0]" }
+      nparts: { description: "Number of parts", default: "18" }
+      threads: { description: "Channels at once per runner", default: "16" }
+      minutes: { description: "Stop starting channels after this many minutes", default: "320" }
+      ids_file: { description: "Channel list on branch ids", default: "ids_1k.txt" }
+      prefix: { description: "Name prefix for releases and branches", default: "shorts" }
+      save_sec: { description: "Seconds between saves", default: "120" }
+permissions:
+  contents: write
+  actions: write
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: ${{ inputs.prefix }}-part-${{ matrix.part }}-of-${{ inputs.nparts }}
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(inputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: catalog }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: yt-dlp (current)
+        run: pip install -q -U --pre "yt-dlp[default]" && yt-dlp --version
+      - name: Channel list
+        run: curl -sfL -o ids.txt "https://raw.githubusercontent.com/${{ github.repository }}/ids/${{ inputs.ids_file }}" && wc -l ids.txt
+      - name: List Shorts (saves as it goes)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PREFIX: ${{ inputs.prefix }}
+          SAVE_SEC: ${{ inputs.save_sec }}
+        run: python3 catalog/shorts.py ids.txt ${{ matrix.part }} ${{ inputs.nparts }} ${{ inputs.threads }} ${{ inputs.minutes }}
+      - name: Relaunch this part if not finished
+        if: always() && inputs.prefix == 'shorts' && hashFiles('catalog/watchdog_on') != ''
+        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          st=$(curl -sf "https://raw.githubusercontent.com/${{ github.repository }}/shorts-progress-p$(( ${{ matrix.part }} + 1 ))/progress.json" | python3 -c "import sys,json; print(json.load(sys.stdin).get('state',''))" || echo unknown)
+          echo "state: $st"
+          if [ "$st" != "finished" ]; then
+            gh workflow run shorts.yml -R ${{ github.repository }} -f parts="[${{ matrix.part }}]" -f nparts=${{ inputs.nparts }} -f threads=${{ inputs.threads }} -f minutes=${{ inputs.minutes }} -f ids_file=${{ inputs.ids_file }} -f prefix=shorts -f save_sec=${{ inputs.save_sec }}
+          fi
